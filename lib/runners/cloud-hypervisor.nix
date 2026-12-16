@@ -162,7 +162,6 @@ in {
     MICROVM_NUM_QUEUES=$((2 * MICROVM_VCPU))
     MICROVM_PLATFORM=${lib.escapeShellArg platformOps}
     if [ -n "''${MICROVM_UUID:-}" ]; then
-      MICROVM_PLATFORM="uuid=$MICROVM_UUID''${MICROVM_PLATFORM:+,$MICROVM_PLATFORM}"
       MICROVM_CMDLINE="systemd.machine_id=''${MICROVM_UUID//-/}"
     fi
     ${lib.optionalString (socket != null) ''
